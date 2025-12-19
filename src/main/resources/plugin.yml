@@ -1,0 +1,57 @@
+name: HomeSystem
+version: '1.0.0'
+main: com.donutsmp.homesystem.HomeSystem
+api-version: 1.21
+author: DonutSMP
+description: A comprehensive home system with GUI and SQLite database
+commands:
+  home:
+    description: Home management commands
+    usage: /home <set|del|list|gui|tp> [name]
+    aliases: [h]
+  sethome:
+    description: Set a home at your current location
+    usage: /sethome [name]
+  delhome:
+    description: Delete a home
+    usage: /delhome <name>
+  homes:
+    description: List all your homes
+    usage: /homes
+  homegui:
+    description: Open home management GUI
+    usage: /homegui
+  team:
+    description: Team feature not available yet
+    usage: /team
+permissions:
+  homesystem.use:
+    description: Allow use of home system
+    default: true
+  homesystem.create:
+    description: Allow creating homes
+    default: true
+  homesystem.delete:
+    description: Allow deleting homes
+    default: true
+  homesystem.tp:
+    description: Allow teleporting to homes
+    default: true
+  homesystem.team:
+    description: Allow team management
+    default: false
+  homesystem.limit.5:
+    description: Allow up to 5 homes
+    default: false
+  homesystem.limit.vip:
+    description: Allow up to 10 homes (VIP)
+    default: false
+  homesystem.limit.premium:
+    description: Allow up to 25 homes (Premium)
+    default: false
+  homesystem.limit.10:
+    description: Allow up to 10 homes
+    default: op
+  homesystem.limit.unlimited:
+    description: Unlimited homes
+    default: op

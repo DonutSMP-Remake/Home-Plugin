@@ -1,0 +1,51 @@
+# HomeSystem Configuration File
+
+# Database settings
+database:
+  # Database file will be created in plugin data folder
+  file: "homes.db"
+
+# Home limits (these are base limits, permissions can override them)
+limits:
+  default: 5
+  vip: 5
+  premium: 5
+
+# GUI settings
+gui:
+  title: "Your Homes"
+  refresh_delay: 5 # seconds
+
+# Messages
+messages:
+  prefix: "&6[HomeSystem] &r"
+  no_permission: "&cYou don't have permission to do this!"
+  home_set: "&aHome '&e{name}&a' has been set!"
+  home_deleted: "&aHome '&e{name}&a' has been deleted!"
+  home_not_found: "&cHome '&e{name}&c' not found!"
+  home_exists: "&cYou already have a home named '&e{name}&c'!"
+  teleporting: "&aTeleporting to home '&e{name}&a'..."
+  welcome_home: "&bWelcome home!"
+  world_not_loaded: "&cThe world '&e{world}&c' is not loaded!"
+  home_limit_reached: "&cYou have reached your maximum home limit of {limit}!"
+  invalid_home_name: "&cHome names can only contain letters, numbers, underscores, and hyphens!"
+  home_name_too_long: "&cHome names cannot be longer than 16 characters!"
+  no_homes: "&eYou don't have any homes set yet!"
+  usage_set: "&cUsage: /sethome [name]"
+  usage_del: "&cUsage: /delhome <name>"
+  usage_home: "&cUsage: /home <name>"
+
+# Cooldowns (in seconds)
+cooldowns:
+  teleport: 3
+  set_home: 1
+
+# Economy integration
+economy:
+  enabled: true
+  cost_set_home: 0
+  cost_teleport: 0
+  currency_name: "Pais"
+  free_homes: 2
+  vip_homes: 5
+  premium_homes: 5
