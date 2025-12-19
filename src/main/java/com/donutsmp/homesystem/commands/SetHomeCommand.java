@@ -65,7 +65,6 @@ public class SetHomeCommand implements CommandExecutor {
     }
 
     private int getMaxHomes(Player player) {
-        // Always return 5 as requested
         return 5;
     }
 }

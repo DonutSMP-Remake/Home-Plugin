@@ -57,6 +57,7 @@ public class Home {
         return y;
     }
 
+
     public double getZ() {
         return z;
     }

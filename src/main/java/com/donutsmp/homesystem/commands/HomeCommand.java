@@ -34,7 +34,6 @@ public class HomeCommand implements CommandExecutor {
             return true;
         }
 
-        // Always open GUI instead of showing chat output
         com.donutsmp.homesystem.gui.HomeGUI homeGUI = new com.donutsmp.homesystem.gui.HomeGUI(plugin, player);
         homeGUI.open();
 
@@ -91,7 +90,6 @@ public class HomeCommand implements CommandExecutor {
     }
 
     private int getMaxHomes(Player player) {
-        // Always return 5 as requested
         return 5;
     }
 }

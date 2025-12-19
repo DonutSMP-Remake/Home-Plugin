@@ -16,6 +16,5 @@ public class JoinListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        // Player join event - currently no messages shown
     }
 }

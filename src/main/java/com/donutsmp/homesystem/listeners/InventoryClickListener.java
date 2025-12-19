@@ -54,11 +54,9 @@ public class InventoryClickListener implements Listener {
 
         int slot = event.getSlot();
 
-        // Handle home items and empty slots
         if (clickedItem.hasItemMeta() && clickedItem.getItemMeta().hasDisplayName()) {
             String displayName = clickedItem.getItemMeta().getDisplayName();
 
-            // Handle blue beds (existing homes) - teleport with 5 second delay
             if (clickedItem.getType() == Material.BLUE_BED && displayName.startsWith(ChatColor.BLUE.toString())) {
                 String homeName = ChatColor.stripColor(displayName);
                 Home home = plugin.getDatabaseManager().getHome(player.getUniqueId(), homeName);
@@ -76,35 +74,28 @@ public class InventoryClickListener implements Listener {
                     }
                 }
             }
-            // Handle red beds (empty slots) - no action, only red dye works
             else if (clickedItem.getType() == Material.RED_BED) {
-                // Do nothing - only red dye should work for creating homes
                 return;
             }
-            // Handle red dye (create new home)
             else if (clickedItem.getType() == Material.RED_DYE && displayName.equals(ChatColor.RED + "Create Home")) {
-                // Create home with default name "Home" or "Home2", "Home3", etc.
                 if (player.hasPermission("homesystem.create")) {
                     int maxHomes = getMaxHomes(player);
                     int currentHomes = plugin.getDatabaseManager().getHomeCount(player.getUniqueId());
-                    
+
                     if (currentHomes >= maxHomes) {
                         player.sendMessage(ChatColor.RED + "You created all your possible Homes!");
                         return;
                     }
-                    
-                    // Find a unique home name
+
                     String homeName = "Home";
                     int counter = 2;
                     while (plugin.getDatabaseManager().homeExists(player.getUniqueId(), homeName)) {
                         homeName = "Home" + counter;
                         counter++;
                     }
-                    
-                    // Create the home
+
                     if (plugin.getDatabaseManager().createHome(player.getUniqueId(), homeName, player.getLocation())) {
                         player.sendMessage(ChatColor.GREEN + "Home created!");
-                        // Refresh GUI
                         new HomeGUI(plugin, player).open();
                     } else {
                         player.sendMessage(ChatColor.RED + "Failed to set home. Please try again later.");
@@ -113,9 +104,7 @@ public class InventoryClickListener implements Listener {
                     player.sendMessage(ChatColor.RED + "You don't have permission to create homes!");
                 }
             }
-            // Handle lapis lazuli (delete existing home)
             else if (clickedItem.getType() == Material.LAPIS_LAZULI && displayName.equals(ChatColor.BLUE + "Delete Home")) {
-                // Find the corresponding home above this lapis (9 slots above)
                 int homeSlot = slot - 9;
                 ItemStack homeItem = event.getInventory().getItem(homeSlot);
                 if (homeItem != null && homeItem.hasItemMeta() && homeItem.getItemMeta().hasDisplayName()) {
@@ -124,7 +113,6 @@ public class InventoryClickListener implements Listener {
 
                     if (home != null) {
                         if (player.hasPermission("homesystem.delete")) {
-                            // Create confirmation GUI
                             DeleteConfirmationGUI confirmGUI = new DeleteConfirmationGUI(plugin, player, homeName, home);
                             confirmGUI.open();
                             confirmGUI.registerEvents();
@@ -140,15 +128,12 @@ public class InventoryClickListener implements Listener {
     private void startTeleportDelay(Player player, Home home, String homeName) {
         UUID playerId = player.getUniqueId();
 
-        // Cancel any existing teleport task for this player
         if (teleportTasks.containsKey(playerId)) {
             teleportTasks.get(playerId).cancel();
         }
 
-        // Store starting location
         startLocations.put(playerId, player.getLocation());
 
-        // Create countdown task
         BukkitTask task = new BukkitRunnable() {
             int countdown = 5;
 
@@ -162,25 +147,22 @@ public class InventoryClickListener implements Listener {
                 }
 
                 if (countdown > 0) {
-                    // Show countdown above hotbar
                     player.sendActionBar(ChatColor.YELLOW + "Teleporting to " + ChatColor.WHITE + homeName +
                                       ChatColor.YELLOW + " in " + ChatColor.RED + countdown +
                                       ChatColor.YELLOW + " seconds... Don't move!");
                     countdown--;
                 } else {
-                    // Teleport the player
                     if (home.getLocation() != null) {
                         player.teleport(home.getLocation());
                         player.sendActionBar(ChatColor.GREEN + "Welcome home!");
                     }
 
-                    // Clean up
                     this.cancel();
                     teleportTasks.remove(playerId);
                     startLocations.remove(playerId);
                 }
             }
-        }.runTaskTimer(plugin, 0L, 20L); // Run every second (20 ticks)
+        }.runTaskTimer(plugin, 0L, 20L);
 
         teleportTasks.put(playerId, task);
     }
@@ -190,18 +172,14 @@ public class InventoryClickListener implements Listener {
         Player player = event.getPlayer();
         UUID playerId = player.getUniqueId();
 
-        // Check if Player has a teleport task
         if (teleportTasks.containsKey(playerId)) {
             Location from = event.getFrom();
             Location to = event.getTo();
 
-            // Check if player moved significantly (changed position, not just head rotation)
-            // Allow small movements (0.1 blocks) for natural movement
-            if (Math.abs(from.getX() - to.getX()) > 0.1 || 
-                Math.abs(from.getY() - to.getY()) > 0.1 || 
+            if (Math.abs(from.getX() - to.getX()) > 0.1 ||
+                Math.abs(from.getY() - to.getY()) > 0.1 ||
                 Math.abs(from.getZ() - to.getZ()) > 0.1) {
-                
-                // Cancel teleport
+
                 teleportTasks.get(playerId).cancel();
                 teleportTasks.remove(playerId);
                 startLocations.remove(playerId);
@@ -213,7 +191,6 @@ public class InventoryClickListener implements Listener {
     }
 
     private int getMaxHomes(Player player) {
-        // 2 free homes, 5 with permission
         if (player.hasPermission("homesystem.limit.5")) {
             return 5;
         }

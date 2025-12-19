@@ -16,14 +16,11 @@ public final class HomeSystem extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
         saveDefaultConfig();
 
-        // Initialize database
         this.databaseManager = new DatabaseManager(this);
         databaseManager.initialize();
 
-        // Register commands
         getCommand("home").setExecutor(new HomeCommand(this));
         getCommand("sethome").setExecutor(new SetHomeCommand(this));
         getCommand("delhome").setExecutor(new DelHomeCommand(this));
@@ -34,7 +31,6 @@ public final class HomeSystem extends JavaPlugin {
             return true;
         });
 
-        // Register listeners
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         getServer().getPluginManager().registerEvents(new InventoryClickListener(this), this);
         getServer().getPluginManager().registerEvents(new SetHomeChatListener(this), this);
@@ -44,7 +40,6 @@ public final class HomeSystem extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
         if (databaseManager != null) {
             databaseManager.close();
         }

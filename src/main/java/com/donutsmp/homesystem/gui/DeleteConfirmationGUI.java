@@ -36,13 +36,11 @@ public class DeleteConfirmationGUI {
         Inventory inventory = Bukkit.createInventory(null, 27,
                 ChatColor.RED + "Delete Home: " + homeName);
 
-        // Confirmation items
         ItemStack confirmItem = createConfirmItem();
         ItemStack cancelItem = createCancelItem();
 
-        // Layout: [empty] [empty] [confirm] [empty] [empty] [empty] [empty] [empty] [empty] [empty] [empty] [empty] [empty] [empty]
-        inventory.setItem(11, confirmItem); // Center
-        inventory.setItem(15, cancelItem); // Bottom center
+        inventory.setItem(11, confirmItem);
+        inventory.setItem(15, cancelItem);
 
         player.openInventory(inventory);
     }
@@ -77,7 +75,6 @@ public class DeleteConfirmationGUI {
         return item;
     }
 
-    // Register the events for this GUI
     public void registerEvents() {
         Bukkit.getPluginManager().registerEvents(new DeleteConfirmationListener(), plugin);
     }
@@ -103,17 +100,16 @@ public class DeleteConfirmationGUI {
                 return;
             }
 
-            if (event.getSlot() == 11) { // Confirm
+            if (event.getSlot() == 11) {
                 player.closeInventory();
 
-                // Delete the home
                 if (plugin.getDatabaseManager().deleteHome(player.getUniqueId(), homeName)) {
                     player.sendMessage(ChatColor.GREEN + "Home deleted!");
                 } else {
                     player.sendMessage(ChatColor.RED + "Failed to delete home. Please try again.");
                 }
 
-            } else if (event.getSlot() == 15) { // Cancel
+            } else if (event.getSlot() == 15) {
                 player.closeInventory();
             }
         }

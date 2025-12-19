@@ -62,7 +62,7 @@ public class DelHomeCommand implements CommandExecutor {
         } else if (player.hasPermission("homesystem.limit.5")) {
             return 5;
         } else {
-            return 5; // Default limit
+            return 5;
         }
     }
 }

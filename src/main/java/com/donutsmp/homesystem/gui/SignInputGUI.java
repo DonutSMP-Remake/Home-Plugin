@@ -41,11 +41,9 @@ public class SignInputGUI implements Listener {
     public void open() {
         inventory = Bukkit.createInventory(null, 27, title);
 
-        // Create sign display
         ItemStack sign = createSignDisplay();
         inventory.setItem(13, sign);
 
-        // Navigation items
         ItemStack confirm = createItem(Material.LIME_CONCRETE, "§a§lBestätigen",
             "§7Klicke zum Speichern");
         inventory.setItem(15, confirm);
@@ -54,10 +52,8 @@ public class SignInputGUI implements Listener {
             "§7Klicke zum Abbrechen");
         inventory.setItem(11, cancel);
 
-        // Line selectors
         updateLineSelectors();
 
-        // Fill empty slots
         fillEmptySlots();
 
         player.openInventory(inventory);
@@ -143,7 +139,6 @@ public class SignInputGUI implements Listener {
 
         int slot = event.getSlot();
 
-        // Line selectors
         if (slot == 9 || slot == 10 || slot == 18 || slot == 19) {
             int lineIndex = slot == 9 ? 0 : slot == 10 ? 1 : slot == 18 ? 2 : 3;
             currentLine = lineIndex;
@@ -152,7 +147,6 @@ public class SignInputGUI implements Listener {
             isEnteringText = true;
         }
 
-        // Confirm button
         else if (slot == 15) {
             String result = String.join(" ", lines).trim();
             if (!result.isEmpty()) {
@@ -164,7 +158,6 @@ public class SignInputGUI implements Listener {
             cleanup();
         }
 
-        // Cancel button
         else if (slot == 11) {
             onCancel.run();
             cleanup();
@@ -176,7 +169,6 @@ public class SignInputGUI implements Listener {
         if (event.getInventory() != inventory) return;
         if (!event.getPlayer().equals(player)) return;
 
-        // Don't cleanup if player is confirming/cancelling through inventory
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline() && !player.getOpenInventory().getTopInventory().equals(inventory)) {
                 onCancel.run();
@@ -198,10 +190,8 @@ public class SignInputGUI implements Listener {
             return;
         }
 
-        // Update current line
         lines[currentLine] = message;
 
-        // Auto-advance to next line or complete
         if (currentLine < 3) {
             currentLine++;
             Bukkit.getScheduler().runTask(plugin, () -> {
@@ -209,7 +199,6 @@ public class SignInputGUI implements Listener {
                 player.sendMessage("§6Zeile " + (currentLine + 1) + " ausgewählt. Schreibe nun in den Chat.");
             });
         } else {
-            // Auto-complete when all lines are filled
             String result = String.join(" ", lines).trim();
             if (!result.isEmpty()) {
                 Bukkit.getScheduler().runTask(plugin, () -> {

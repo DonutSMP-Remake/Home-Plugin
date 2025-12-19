@@ -43,7 +43,7 @@ cooldowns:
 # Economy integration
 economy:
   enabled: true
-  cost_set_home: 100
+  cost_set_home: 0
   cost_teleport: 0
   currency_name: "Pais"
   free_homes: 2

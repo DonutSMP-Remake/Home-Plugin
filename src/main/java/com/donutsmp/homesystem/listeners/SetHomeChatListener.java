@@ -37,20 +37,16 @@ public class SetHomeChatListener implements Listener {
 
         String homeName = pendingHomeSetups.get(playerId);
 
-        // Handle cancellation (including ESC key)
         if (message.equalsIgnoreCase("cancel") || message.equals("escape")) {
             pendingHomeSetups.remove(playerId);
             player.sendMessage(ChatColor.YELLOW + "Home setup cancelled.");
-            event.setCancelled(true); // Don't process the chat message
-            return;
+            event.setCancelled(true);
         }
 
-        // For GUI-created homes, always use "home" as name
         if (homeName.equals("gui_home")) {
             homeName = "home";
         }
 
-        // Validate home name
         if (homeName.length() > 16) {
             player.sendMessage(ChatColor.RED + "Home names cannot be longer than 16 characters!");
             pendingHomeSetups.remove(playerId);
@@ -65,7 +61,6 @@ public class SetHomeChatListener implements Listener {
             return;
         }
 
-        // Check if home already exists
         if (plugin.getDatabaseManager().homeExists(playerId, homeName)) {
             player.sendMessage(ChatColor.RED + "You already have a home named '" + homeName + "'!");
             pendingHomeSetups.remove(playerId);
@@ -73,7 +68,6 @@ public class SetHomeChatListener implements Listener {
             return;
         }
 
-        // Check home limit
         int maxHomes = getMaxHomes(player);
         int currentHomes = plugin.getDatabaseManager().getHomeCount(playerId);
         if (currentHomes >= maxHomes) {
@@ -83,25 +77,21 @@ public class SetHomeChatListener implements Listener {
             return;
         }
 
-        // Set home
         if (plugin.getDatabaseManager().createHome(playerId, homeName, player.getLocation())) {
             player.sendMessage(ChatColor.GREEN + "Home created!");
         } else {
             player.sendMessage(ChatColor.RED + "Failed to set home. Please try again later.");
         }
 
-        // Remove from pending after processing
         pendingHomeSetups.remove(playerId);
-        event.setCancelled(true); // Don't process the chat message
+        event.setCancelled(true);
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
-        // Clean up pending home setups when player quits
         pendingHomeSetups.remove(event.getPlayer().getUniqueId());
     }
 
-    // Method to trigger GUI home creation
     public void startGUIHomeCreation(Player player) {
         pendingHomeSetups.put(player.getUniqueId(), "gui_home");
         player.sendMessage(ChatColor.YELLOW + "Please enter a name for your new home in chat:");
@@ -110,7 +100,6 @@ public class SetHomeChatListener implements Listener {
     }
 
     private int getMaxHomes(Player player) {
-        // 2 free homes, 5 with permission
         if (player.hasPermission("homesystem.limit.5")) {
             return 5;
         }

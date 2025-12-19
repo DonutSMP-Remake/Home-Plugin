@@ -4,6 +4,8 @@ A Remake of the DonutSMP Home System with GUI and SQLite database.
 
 ## Features
 
+![Home System GUI](https://i.imgur.com/X7X1Dil.png)
+
 - Set, delete, and teleport to homes
 - Intuitive GUI interface
 - Permission-based home limits
