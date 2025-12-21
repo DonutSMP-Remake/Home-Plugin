@@ -2,7 +2,7 @@ name: HomeSystem
 version: '1.0.0'
 main: com.donutsmp.homesystem.HomeSystem
 api-version: 1.21
-author: DonutSMP
+author: n1yshi
 description: A comprehensive home system with GUI and SQLite database
 commands:
   home:
